@@ -1,0 +1,14 @@
+<button
+  class="btn"
+  [class.btn--default]="type === 'default'"
+  [class.btn--surface]="type === 'surface'"
+  [class.btn--disabled]="disabled"
+  [disabled]="disabled"
+  (click)="handleClick()"
+>
+  <span class="btn__text">{{ text }}</span>
+
+  @if (icon) {
+    <span class="btn__icon" [innerHTML]="icon"></span>
+  }
+</button>

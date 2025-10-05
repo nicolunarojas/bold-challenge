@@ -1,0 +1,17 @@
+@use './variables' as v;
+
+@mixin respond-to($device) {
+  @if $device == mobile {
+    @media (max-width: #{v.$bp-mobile}) {
+      @content;
+    }
+  } @else if $device == tablet {
+    @media (max-width: #{v.$bp-tablet}) {
+      @content;
+    }
+  } @else if $device == desktop {
+    @media (min-width: #{v.$bp-desktop}) {
+      @content;
+    }
+  }
+}

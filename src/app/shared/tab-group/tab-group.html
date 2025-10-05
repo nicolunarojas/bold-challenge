@@ -1,0 +1,10 @@
+<div class="tab-group">
+  @for (tab of tabs.toArray(); track $index) {
+    <button
+      class="tab-group__tab"
+      [class.active]="tab.active()"
+      (click)="selectTab($index)">
+      {{ tab.title }}
+    </button>
+  }
+</div>

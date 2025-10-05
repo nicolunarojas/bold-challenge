@@ -1,0 +1,14 @@
+<div class="popover">
+  <div class="popover__header">
+    <h3 class="popover__title">{{ title }}</h3>
+    <button class="popover__close" (click)="close()">
+      <i class="ph ph-x"></i>
+    </button>
+  </div>
+
+  @if (contentTemplate) {
+    <div class="popover__body">
+      <ng-container [ngTemplateOutlet]="contentTemplate"></ng-container>
+    </div>
+  }
+</div>

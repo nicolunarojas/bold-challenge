@@ -1,0 +1,17 @@
+<div class="card">
+  <div class="card__header">
+    <h2 class="card__title">{{ title }}</h2>
+    @if (icon) {
+      <div 
+        [tp]="tooltipText"
+        tpTrigger="click"
+        tpPlacement="top"
+        class="card__icon">
+        <span [innerHTML]="icon"></span>
+      </div>
+    }
+  </div>
+  <div class="card__body">
+    <ng-content></ng-content>
+  </div>
+</div>

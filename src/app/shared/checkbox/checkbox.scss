@@ -1,0 +1,22 @@
+@use '../../../styles/variables' as v;
+
+.checkbox {
+  margin-bottom: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+  user-select: none;
+  color: v.$blue;
+  transition: color 0.2s ease;
+
+  i {
+    font-size: 1.5rem;
+    transition: color 0.2s ease;
+  }
+
+  &:hover {
+    color: v.$red;
+  }
+}

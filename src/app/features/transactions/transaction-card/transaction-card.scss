@@ -1,0 +1,22 @@
+@use '../../../../styles/variables' as v;
+
+.transaction-card {
+  padding: 1.5rem;
+
+  &__amount {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0 auto 0.25rem auto;
+    background-image: v.$background-gradient;
+    color: transparent;
+    background-clip: text;
+    width: fit-content;
+    text-align: center;
+  }
+
+  &__date {
+    font-size: 1rem;
+    color: v.$black;
+    text-align: center;
+  }
+}

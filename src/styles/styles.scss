@@ -1,0 +1,30 @@
+@use './variables' as v;
+@use './mixins' as m;
+@use './layout';
+
+@use 'tippy.js/dist/tippy.css';
+@use 'tippy.js/themes/light.css';
+@use 'tippy.js/animations/shift-away.css';
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  font-family: v.$font-main;
+  font-size: 16px;
+  color: v.$gray-dark;
+  background-color: v.$background;
+  height: 100%;
+  width: 100%;
+}
+
+button {
+  font-family: v.$font-main;
+}
+
+.text-center {
+  text-align: center;
+}

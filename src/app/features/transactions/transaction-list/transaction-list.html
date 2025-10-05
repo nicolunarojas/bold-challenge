@@ -1,0 +1,68 @@
+<app-card title="Tus ventas de {{ activeTab }}">
+  <div class="search">
+    <label for="search-input" class="search__icon"></label>
+    <input 
+      type="search"
+      id="search-input"
+      class="search__input"
+      placeholder="Buscar..."
+      name="search"
+      [value]="searchTerm"
+      (input)="onSearchInput($event)"
+    />
+  </div>
+  <div class="transaction-list">
+    <table class="table">
+      <thead>
+        <tr>
+          <th class="table__cell">
+            Transacción
+          </th>
+          <th class="table__cell">
+            Fecha y hora
+          </th>
+          <th class="table__cell">
+            Método de pago
+          </th>
+          <th class="table__cell">
+            ID transacción Bold
+          </th>
+          <th class="table__cell">
+            Monto
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (transaction of transactions; track transaction.id) {
+          <tr class="table__row" (click)="openTransactionDetail(transaction)">
+            <td class="table__cell table__cell--type">
+              <i [class]="getTransactionTypeIcon(transaction.salesType)"></i>
+              {{ getStatusText(transaction.status) }}
+            </td>
+            <td class="table__cell">
+              {{ transaction.createdAt | date:'dd/MM/yyyy HH:mm:ss' }}
+            </td>
+            <td class="table__cell table__cell--method">
+              <img [src]="getPaymentMethodIcon(transaction.paymentMethod, transaction.franchise)" />
+              {{ getPaymentMethodText(transaction.paymentMethod, transaction.transactionReference) }}
+            </td>
+            <td class="table__cell">
+              {{ transaction.id }}
+            </td>
+            <td class="table__cell table__cell--amount">
+              {{ transaction.amount | currency:'':'symbol':'1.0-0' }}
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="5" class="table__cell" style="text-align: center; padding: 20px;">
+              No se encontraron transacciones
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</app-card>
+
+<app-transaction-modal></app-transaction-modal>

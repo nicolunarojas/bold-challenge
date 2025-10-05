@@ -1,0 +1,44 @@
+@use '../../../styles/variables' as v;
+@use '../../../styles/mixins' as m;
+
+.top-bar {
+  width: 100%;
+  padding: 1rem;
+  background: v.$background-gradient;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  @include m.respond-to(desktop) {
+    padding: 2rem 3rem;
+  }
+
+  &__logo img {
+    height: 32px;
+    display: block;
+
+    @include m.respond-to(desktop) {
+      height: 42px;
+    }
+  }
+
+  &__nav {
+    display: flex;
+    gap: 1rem;
+
+    @include m.respond-to(desktop) {
+      gap: 2rem;
+    }
+
+    a {
+      color: v.$white;
+      font-weight: 400;
+      text-decoration: none;
+      transition: opacity 0.2s ease;
+
+      &:hover {
+        opacity: 0.8;
+      }
+    }
+  }
+}

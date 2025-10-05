@@ -1,0 +1,36 @@
+@use '../../../styles/variables' as v;
+
+.tab-group {
+  background: v.$white;
+  border-radius: 0.75rem;
+  padding: 0.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  display: flex;
+  gap: 0.5rem;
+
+  &__tab {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-radius: 2rem;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    font-weight: 400;
+    font-size: 1rem;
+    color: v.$blue;
+    transition: all 0.2s ease;
+    
+
+    &.active {
+      background: v.$gray-light;
+    }
+
+    &:hover {
+      background: v.$gray-light;
+    }
+  }
+
+  &__body {
+    padding: 0.5rem;
+  }
+}

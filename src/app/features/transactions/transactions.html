@@ -1,0 +1,81 @@
+<section class="transactions container">
+  <div class="transactions__wrapper">
+    <div class="transactions__header row">
+      <app-transaction-card
+        class="col col-5 col--full-mobile"
+        [activeTab]="activeTab()"
+        [transactions]="filteredTransactions()"
+      ></app-transaction-card>
+      <div class="col col-7 col--full-mobile">
+        <app-tab-group 
+          (tabChange)="onTabChange($event)"
+          [activeTab]="activeTab()"
+          class="transactions__tabs">
+          <app-tab title="Hoy"></app-tab>
+          <app-tab title="Esta semana"></app-tab>
+          <app-tab title="Septiembre"></app-tab>
+        </app-tab-group>
+        <div class="transactions__filters">
+          <app-button
+            text="Filtrar"
+            [icon]="'<i class=\'ph ph-sliders-horizontal\'></i>'"
+            type="surface"
+            [tp]="Popover"
+            tpTrigger="click"
+            tpPlacement="bottom-end"
+            [tpInteractive]="true"
+            [tpData]="{
+              title: 'Filtrar',
+              contentTemplate: filtersTemplate
+            }"
+            (tpOnHidden)="resetTempFilter()"
+          ></app-button>
+        </div>
+      </div>
+    </div>
+    <div class="transactions__content row">
+      <app-transaction-list 
+        class="col col-12 w-100"
+        [activeTab]="activeTab()"
+        [transactions]="filteredTransactions()"
+        (searchChange)="onSearchChange($event)">
+      </app-transaction-list>
+    </div>
+  </div>
+</section>
+
+<ng-template #filtersTemplate>
+  <div class="filter-content">
+    <div class="checkbox-group">
+      <app-checkbox
+        label="Cobro con datáfono"
+        value="TERMINAL"
+        [checked]="tempFilter() === 'TERMINAL'"
+        [radioMode]="true"
+        (changed)="onFilterChange('TERMINAL', $event)"
+      ></app-checkbox>
+
+      <app-checkbox
+        label="Cobro con link de pago"
+        value="PAYMENT_LINK"
+        [checked]="tempFilter() === 'PAYMENT_LINK'"
+        [radioMode]="true"
+        (changed)="onFilterChange('PAYMENT_LINK', $event)"
+      ></app-checkbox>
+
+      <app-checkbox
+        label="Ver todos"
+        value="ALL"
+        [checked]="tempFilter() === 'ALL'"
+        [radioMode]="true"
+        (changed)="onFilterChange('ALL', $event)"
+      ></app-checkbox>
+    </div>
+    <app-button
+      text="Aplicar"
+      type="default"
+      [disabled]="applyDisabled()"
+      [onClick]="applyFilters"
+    ></app-button>
+  </div>
+</ng-template>

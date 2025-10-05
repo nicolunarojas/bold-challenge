@@ -1,0 +1,9 @@
+<app-card 
+  title="Total de ventas de {{ activeTab }}" 
+  [icon]="'<i class=\'ph ph-info\'></i>'"
+  tooltipText="Aquí podrás visualizar tus ventas con tarjetas y links de pago.">
+  <div class="transaction-card">
+    <p class="transaction-card__amount">{{ sumTransactions() | currency:'':'symbol':'1.0-0' }}</p>
+    <p class="transaction-card__date">{{ getDate() }}</p>
+  </div>
+</app-card>

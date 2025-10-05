@@ -1,0 +1,55 @@
+<div class="modal" [class.is-visible]="isVisible()">
+  <div class="modal__overlay" (click)="close()"></div>
+
+  <div class="modal__panel">
+    <button class="modal__close" (click)="close()">
+      <i class="ph ph-x"></i>
+    </button>
+
+    <div class="modal__header">
+      <div
+        class="modal__status"
+        [class.success]="status === 'SUCCESSFUL'"
+        [class.error]="status === 'REJECTED'"
+      >
+        <i class="ph" [class.ph-check-circle]="status === 'SUCCESSFUL'" [class.ph-x-circle]="status === 'REJECTED'"></i>
+      </div>
+
+      <h2 class="modal__title">
+        {{ status === 'SUCCESSFUL' ? '¡Cobro exitoso!' : '¡Cobro no realizado!' }}
+      </h2>
+
+      <h1 class="modal__amount">
+        {{ amount | currency:'':'symbol':'1.0-0' }}
+      </h1>
+      <p class="modal__date">
+        {{ date | date:'dd/MM/yyyy HH:mm:ss' }}
+      </p>
+    </div>
+
+    <div class="modal__content">
+      <div class="modal__row">
+        <span>ID transacción Bold</span>
+        <strong>{{ transactionId }}</strong>
+      </div>
+
+      <hr />
+
+      <div class="modal__row">
+        <span>Método de pago</span>
+        <div class="modal__method">
+          <img [src]="methodIcon" alt="Método" />
+          {{ methodText }}
+        </div>
+      </div>
+
+      <div class="modal__row">
+        <span>Tipo de pago</span>
+        <div class="modal__type">
+          <span [innerHTML]="paymentTypeIcon"></span>
+          <span>{{ paymentTypeLabel }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

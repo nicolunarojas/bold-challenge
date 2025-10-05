@@ -1,59 +1,98 @@
-# BoldChallenge
+# Bold Dashboard
+Caso Práctico Frontend Engineer
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.4.
+## 📋 Descripción
 
-## Development server
+Aplicación desarrollada en Angular para la visualización de transacciones.
 
-To start a local development server, run:
+## 📦 Requisitos
 
-```bash
-ng serve
-```
+- Node.js 22.20.0
+- npm 10.x o superior
+- Angular CLI 20.x
+  ```bash
+  npm i -g @angular/cli@20
+  ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## 🚀 Instalación
 
-## Code scaffolding
+1. Clonar el repositorio
+2. Instalar dependencias:
+   ```bash
+   npm ci
+   ```
+   O alternativamente:
+   ```bash
+   npm install
+   ```
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## 💻 Desarrollo
 
-```bash
-ng generate component component-name
-```
+### Servidor de desarrollo
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+Iniciar el servidor con recarga automática:
 
 ```bash
-ng test
+npm start
 ```
 
-## Running end-to-end tests
+La aplicación estará disponible en: [http://localhost:4200](http://localhost:4200)
 
-For end-to-end (e2e) testing, run:
+### Build de producción
+
+Generar build optimizada:
 
 ```bash
-ng e2e
+npm run build
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## 📚 Librerías
 
-## Additional Resources
+### Helipopper
+Wrapper de Tippy.js utilizado para:
+- Tooltip del ícono de info en la card superior
+- Popover de los filtros
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+🔗 [Repo](https://github.com/ngneat/helipopper/tree/master)
+
+### Phosphor Icons
+- Íconos usados para la UI.
+
+🔗 [Docs](https://github.com/phosphor-icons/homepage)
+
+## ⚙️ Entornos
+
+- `src/environments/environment.ts` (desarrollo)
+- `src/environments/environment.prod.ts` (producción)
+
+
+## 🏗️ Principios de arquitectura
+
+- **Componentes Standalone**: arquitectura moderna de Angular sin módulos
+- **Organización por Dominios**: features separadas por funcionalidad de negocio
+- **Componentes Compartidos**: elementos reutilizables en la carpeta `shared`
+- **SCSS Modularizado**: variables, mixins y layout global centralizados
+- **Servicios Centralizados**: comunicación HTTP en `app/core`
+
+## 🔧 Mejoras pendientes para producción
+
+### 1. Deducción Bold
+Al no estar disponible en la API, no es posible calcularla ni mostrarla en la tabla y en el modal de detalle.
+
+### 2. Enrutamiento
+Implementar routing para escalar la aplicación con más vistas.
+
+### 3. Paginación
+Con un endpoint con los respectivos campos se podría implementar una paginación clásica o scroll infinito en la tabla de ventas.
+
+### 4. Seguridad
+- Implementar autenticación y autorización
+- Consumo de API segura con tokens (ej. Bearer JWT)
+- Manejo de sesión y refresh de tokens
+- Protección de rutas
+
+### 5. Tests
+- Implementar tests unitarios
+
+---
+Desarrollado por: Nico Luna
